@@ -1,4 +1,3 @@
-@font-face { font-family: "Amatti"; src: url(fonts/amatti.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
 
 :root {
   --bg: #f6faf8; --bg2: #eef5f2; --panel: #ffffff; --ink: #10302b; --muted: #5d736e; --line: #dce8e3;
@@ -11,20 +10,20 @@
   --cu-bg: #2a1f18; --shadow: 0 18px 50px -20px rgba(0, 0, 0, .6);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; font-family: "Readex Pro", Tahoma, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.75; overflow-x: hidden;
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; font-family: "Thmanyah Sans", Cairo, Tahoma, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.75; overflow-x: hidden;
   background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--em-500) 16%, transparent) 1px, transparent 1.4px);
   background-size: 26px 26px; transition: background-color .3s, color .3s; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
-.display { font-family: "Amatti", "Readex Pro", serif; font-weight: 700; letter-spacing: 0; }
+.display { font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; font-weight: 900; letter-spacing: 0; }
 
 /* ---------- navbar ---------- */
 .nav-wrap { position: fixed; inset: 14px 0 auto; z-index: 50; display: flex; justify-content: center; padding: 0 16px; }
 .nav { width: min(1120px, 100%); display: flex; align-items: center; gap: 18px; padding: 9px 12px 9px 18px; border-radius: 999px;
   background: color-mix(in srgb, var(--panel) 82%, transparent); backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: 0 8px 30px -16px rgba(11,47,42,.35); }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; white-space: nowrap; }
-.pro { font: 700 11px "Readex Pro"; color: #fff; background: linear-gradient(135deg, var(--cu), var(--cu-l)); padding: 2px 7px; border-radius: 7px; }
+.pro { font: 700 11px "Thmanyah Sans"; color: #fff; background: linear-gradient(135deg, var(--cu), var(--cu-l)); padding: 2px 7px; border-radius: 7px; }
 .links { flex: 1; display: flex; justify-content: center; gap: 4px; }
 .links a { padding: 7px 13px; border-radius: 999px; font-size: 14.5px; color: var(--muted); transition: .2s; }
 .links a:hover { color: var(--em-500); background: color-mix(in srgb, var(--em-500) 9%, transparent); }
@@ -33,7 +32,7 @@ img { max-width: 100%; display: block; }
 .icon-btn:hover { border-color: var(--em-500); color: var(--em-500); }
 
 /* ---------- buttons ---------- */
-.btn { display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; padding: 11px 22px; font: 600 15px "Readex Pro"; cursor: pointer; border: 1px solid transparent; transition: transform .15s, box-shadow .2s, background .2s; }
+.btn { display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; padding: 11px 22px; font: 600 15px "Thmanyah Sans"; cursor: pointer; border: 1px solid transparent; transition: transform .15s, box-shadow .2s, background .2s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.sm { padding: 8px 18px; font-size: 14px; }
 .btn.lg { padding: 15px 30px; font-size: 16.5px; }
@@ -44,8 +43,8 @@ img { max-width: 100%; display: block; }
 
 /* ---------- hero ---------- */
 .hero { text-align: center; padding: 150px 20px 30px; max-width: 900px; margin: 0 auto; position: relative; }
-.hero::before { content: ""; position: absolute; inset: 40px -20% auto; height: 520px; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--cu-l) 30%, transparent), transparent 60%), radial-gradient(ellipse at 20% 60%, color-mix(in srgb, var(--em-300) 30%, transparent), transparent 55%); }
+.hero::before { content: ""; position: absolute; inset: 0 -60% auto; height: 640px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 40% 45% at 50% 40%, color-mix(in srgb, var(--cu-l) 30%, transparent), transparent 70%), radial-gradient(ellipse 30% 40% at 35% 60%, color-mix(in srgb, var(--em-300) 26%, transparent), transparent 70%); }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted);
   background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px -8px rgba(11,47,42,.25); }
 .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--cu); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cu) 22%, transparent); }
@@ -64,7 +63,7 @@ img { max-width: 100%; display: block; }
 .stage { position: relative; max-width: 1240px; margin: 10px auto 0; padding: 40px 20px 60px; }
 .ribbon { position: absolute; top: 50px; left: 50%; width: 120vw; height: 300px; transform: translateX(-50%); z-index: 0; pointer-events: none; }
 .ribbon .band { fill: none; stroke: color-mix(in srgb, var(--cu-l) 45%, var(--bg)); stroke-width: 62; }
-.ribbon text { font: 700 27px "Readex Pro"; fill: var(--cu); dominant-baseline: middle; direction: ltr; }
+.ribbon text { font: 700 27px "Thmanyah Sans"; fill: var(--cu); dominant-baseline: middle; direction: ltr; }
 .mock { position: relative; z-index: 2; width: min(920px, 100%); margin: 0 auto; border-radius: 18px; overflow: hidden; background: var(--panel);
   border: 1px solid var(--line); box-shadow: 0 40px 90px -30px rgba(11,47,42,.45); }
 .mock-bar { display: flex; align-items: center; gap: 6px; padding: 11px 16px; background: var(--bg2); border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
@@ -106,7 +105,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- screenshots ---------- */
 .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.tabs button { font: 500 14px "Readex Pro"; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; transition: .2s; }
+.tabs button { font: 500 14px "Thmanyah Sans"; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; transition: .2s; }
 .tabs button.on { background: var(--em-700); color: #fff; border-color: var(--em-700); }
 .shot { margin: 0 auto; max-width: 1040px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 40px 90px -35px rgba(11,47,42,.45); }
 .shot img { transition: opacity .25s; }
