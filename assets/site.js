@@ -1,0 +1,44 @@
+// مصلحة برو Pro — official site behaviour: theme toggle, reveal-on-scroll, ribbon marquee,
+// screenshot tabs, and the latest release (version, size, direct download link) from GitHub.
+(() => {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('mp-theme');
+  if (saved) root.dataset.theme = saved;
+  document.getElementById('theme').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('mp-theme', root.dataset.theme);
+  });
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Ribbon text slides along the wave.
+  const tp = document.getElementById('ribbonText');
+  if (tp && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let off = 0; const step = () => { off = (off + 0.03) % 50; tp.setAttribute('startOffset', `${-off}%`); requestAnimationFrame(step); }; step();
+  }
+
+  // Screenshot tabs.
+  const img = document.getElementById('shotImg'); const cap = document.getElementById('shotCap');
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    img.style.opacity = 0;
+    setTimeout(() => { img.src = `assets/shots/${b.dataset.img}.webp`; cap.textContent = b.dataset.cap; img.onload = () => { img.style.opacity = 1; }; }, 180);
+  }));
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Latest release from GitHub: direct installer link + version and size.
+  fetch('https://api.github.com/repos/hbouzourdaz/maslaha-pro-releases/releases/latest')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((rel) => {
+      if (!rel) return;
+      const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
+      const v = String(rel.tag_name || '').replace(/^v/, '');
+      if (exe) document.querySelectorAll('.dl-link').forEach((a) => { a.href = exe.browser_download_url; });
+      document.querySelectorAll('.ver').forEach((s) => { s.textContent = v.split('.')[0] || s.textContent; });
+      const mb = exe ? ` — ${(exe.size / 1048576).toFixed(0)} م.ب` : '';
+      document.getElementById('meta').textContent = `الإصدار ${v}${mb} — ويندوز 10 أو أحدث (64 بت)`;
+    })
+    .catch(() => {});
+})();
