@@ -38,7 +38,16 @@
       if (exe) document.querySelectorAll('.dl-link').forEach((a) => { a.href = exe.browser_download_url; });
       document.querySelectorAll('.ver').forEach((s) => { s.textContent = v.split('.')[0] || s.textContent; });
       const mb = exe ? ` — ${(exe.size / 1048576).toFixed(0)} م.ب` : '';
-      document.getElementById('meta').textContent = `الإصدار ${v}${mb} — ويندوز 10 أو أحدث (64 بت)`;
+      document.getElementById('meta').textContent = `الإصدار ${v}${mb} — ويندوز 10 أو أحدث (64 بت) — الترخيص 2000 دج`;
     })
     .catch(() => {});
+})();
+
+/* ready-made activation request message */
+(() => {
+  const msg = 'السلام عليكم أستاذ Hakim BOUZOURDAZ\nأرغب في تفعيل برنامج «مصلحة برو» (2000 دج).\nرمز الجهاز: ';
+  const set = (id, url) => { const a = document.getElementById(id); if (a) a.href = url; };
+  set('c-tg', 'https://t.me/hbouzourdaz?text=' + encodeURIComponent(msg));
+  set('c-wa', 'https://wa.me/213549523594?text=' + encodeURIComponent(msg));
+  set('c-em', 'mailto:hbouzourdaz@gmail.com?subject=' + encodeURIComponent('طلب تفعيل مصلحة برو') + '&body=' + encodeURIComponent(msg));
 })();
