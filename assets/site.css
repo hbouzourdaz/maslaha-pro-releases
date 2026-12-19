@@ -193,3 +193,19 @@ details p { margin: 0 0 16px; color: var(--muted); }
 .steps span { color: var(--muted); }
 .steps .contact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 @media (max-width: 860px) { .price-sec { grid-template-columns: 1fr; } }
+
+.rip-pay{position:relative;z-index:1;margin:22px 0 0;padding:12px 14px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.06);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.rip-pay .lbl{font-weight:700;font-size:14px;color:#fff}
+.rip-pay .num{grid-column:1/-1;direction:ltr;text-align:center;font-family:Consolas,monospace;font-weight:800;font-size:clamp(15px,4.4vw,20px);letter-spacing:1px;color:var(--cu-l);word-break:break-all;user-select:all}
+.rip-pay button{all:unset;cursor:pointer;padding:5px 12px;border-radius:9px;font-weight:700;font-size:13px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.rip-pay button:hover{background:rgba(255,255,255,.2)}
+
+/* phone menu */
+.menu-btn { display: none; }
+@media (max-width: 980px) {
+  .menu-btn { display: grid; }
+  .nav { flex-wrap: wrap; border-radius: 26px; }
+  .nav.open .links { display: flex; order: 3; flex-basis: 100%; flex-direction: column; gap: 2px; padding: 6px 0 4px; border-top: 1px solid var(--line); margin-top: 4px; }
+  .nav.open .links a { padding: 11px 14px; font-size: 15.5px; border-radius: 12px; }
+}
+@media (max-width: 420px) { .nav { gap: 8px; padding: 8px 10px; } .nav .brand span { font-size: 17px; } .nav .btn.sm { padding: 7px 14px; } }

@@ -51,3 +51,13 @@
   set('c-wa', 'https://wa.me/213549523594?text=' + encodeURIComponent(msg));
   set('c-em', 'mailto:hbouzourdaz@gmail.com?subject=' + encodeURIComponent('طلب تفعيل مصلحة برو') + '&body=' + encodeURIComponent(msg));
 })();
+
+document.querySelectorAll('.copy-rip').forEach((b) => b.onclick = async () => { const el = b.parentNode.querySelector('.num'); try { await navigator.clipboard.writeText(el.textContent.trim()); } catch (e) { const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); } b.textContent = 'تم النسخ ✓'; setTimeout(() => { b.textContent = 'نسخ'; }, 1600); });
+
+/* phone menu */
+(() => {
+  const nav = document.querySelector('.nav'), b = document.getElementById('menuBtn');
+  if (!nav || !b) return;
+  b.onclick = () => nav.classList.toggle('open');
+  nav.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
+})();
