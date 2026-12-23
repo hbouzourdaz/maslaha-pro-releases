@@ -41,6 +41,18 @@
       document.getElementById('meta').textContent = `الإصدار ${v}${mb} — ويندوز 10 أو أحدث (64 بت) — الترخيص 2000 دج`;
     })
     .catch(() => {});
+
+  // Android app: newest published release that carries an APK; otherwise the fixed link in the page stays.
+  fetch('https://api.github.com/repos/hbouzourdaz/maslaha-pro-releases/releases?per_page=15')
+    .then((r) => (r.ok ? r.json() : []))
+    .then((list) => {
+      const apk = list.filter((r) => !r.draft && !r.prerelease).flatMap((r) => r.assets || []).find((a) => /\.apk$/i.test(a.name));
+      if (!apk) return;
+      document.querySelectorAll('.dl-apk').forEach((a) => { a.href = apk.browser_download_url; });
+      document.getElementById('apkSize').textContent = (apk.size / 1048576).toFixed(0);
+      const v = apk.name.match(/\d+\.\d+\.\d+/); if (v) document.getElementById('apkVer').textContent = v[0];
+    })
+    .catch(() => {});
 })();
 
 /* ready-made activation request message */
